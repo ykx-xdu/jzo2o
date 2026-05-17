@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jzo2o.foundations.mapper.ServeTypeMapper">
+    <select id="getServeTypeListByRegionId"
+            resultType="com.jzo2o.foundations.model.dto.response.ServeAggregationTypeSimpleResDTO">
+        SELECT distinct serve_type_id,
+                        type.name     serveTypeName,
+                        type.img      serveTypeImg,
+                        type.sort_num serveTypeSortNum
+        FROM serve
+                 JOIN serve_item item ON serve.serve_item_id = item.id
+                 JOIN serve_type type ON item.serve_type_id = type.id
+        WHERE serve.region_id = #{regionId}
+          AND serve.sale_status = 2 # 保证上架服务
+        ORDER BY type.sort_num
+    </select>
+</mapper>
